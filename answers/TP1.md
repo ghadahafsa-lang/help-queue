@@ -24,3 +24,15 @@ EX 8
    Error  Class "Ticket" not found.
 EX 9
 Mon ticket porte le numéro 4, car il a été créé après les trois tickets précédents. Les tickets sont numérotés selon leur ordre de création dans la base de données.
+BONUS 
+Pour `/tickets/999`, Laravel affiche une erreur "404 Not Found", car aucun ticket portant cet identifiant n'existe dans la base de données. Le Route Model Binding permet à Laravel de détecter automatiquement l'absence du ticket.
+Questions de fin de TP
+1: La requête passe par les fichiers suivants, dans cet ordre :
+
+1. `routes/web.php` : définit la route `/tickets`.
+2. `app/Http/Controllers/TicketController.php` : la méthode `index()` récupère les tickets depuis la base de données.
+3. `app/Models/Ticket.php` : représente le modèle Ticket et permet l'interaction avec la base de données.
+4. `resources/views/tickets/index.blade.php` : affiche la liste des tickets à l'utilisateur.
+
+2: Une migration permet de créer, modifier ou supprimer la structure d'une table de base de données à l'aide du code. Elle est préférable à une table créée à la main, car elle est versionnée, reproductible et facilite le partage de la structure entre plusieurs développeurs ou environnements.
+3: `Ticket::create(...)` échouait parce que Laravel protège les modèles contre l'affectation de masse (*Mass Assignment*). La propriété `$fillable` permet de définir explicitement les attributs autorisés à être remplis lors de la création d'un ticket.
