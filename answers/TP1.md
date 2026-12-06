@@ -16,3 +16,10 @@ EX 5
 Pour la deuxième adresse, les balises HTML `<marquee>` apparaissent dans le résultat ou peuvent être interprétées par le navigateur.
 
 On en déduit que `{{ }}` dans Blade permet d'afficher une valeur tout en échappant les caractères HTML, afin d'éviter l'exécution du code HTML et de prévenir les attaques XSS
+EX 7
+La table `tickets` contient "7 colonnes" : `id`, `name`, `topic`, `description`, `status`, `created_at` et `updated_at`.
+
+Les colonnes `created_at` et `updated_at` n'ont pas été écrites individuellement. Elles sont créées automatiquement par la ligne `$table->timestamps();` dans le fichier de migration.
+EX 8
+   Error  Class "Ticket" not found.
+   
