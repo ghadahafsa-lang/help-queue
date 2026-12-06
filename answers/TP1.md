@@ -22,4 +22,5 @@ La table `tickets` contient "7 colonnes" : `id`, `name`, `topic`, `description`,
 Les colonnes `created_at` et `updated_at` n'ont pas été écrites individuellement. Elles sont créées automatiquement par la ligne `$table->timestamps();` dans le fichier de migration.
 EX 8
    Error  Class "Ticket" not found.
-   
+EX 9
+Mon ticket porte le numéro 4, car il a été créé après les trois tickets précédents. Les tickets sont numérotés selon leur ordre de création dans la base de données.
