@@ -4,3 +4,5 @@ Question 1
 Les noms des tickets sont différents, car la Factory utilise Faker pour générer des données aléatoires. À chaque exécution, de nouveaux noms et descriptions sont créés.
 EX2:
 La page affiche une erreur 404 Not Found, car le ticket 999 n'existe pas dans la base de données.
+EX3 :
+La page affiche une erreur 404 Not Found. La route `/tickets/{ticket}` est examinée avant la route `/tickets/create`. Le mot « create » est interprété comme un identifiant de ticket. Comme ce ticket n’existe pas dans la base de données, Laravel retourne une erreur 404.
