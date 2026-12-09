@@ -1,19 +1,4 @@
 @extends('layouts.app')
-
-@section('content')
-    <h1>Détail du ticket #{{ $ticket->id }}</h1>
-
-    <p><strong>Nom :</strong> {{ $ticket->name }}</p>
-
-    <p><strong>Sujet :</strong> {{ $ticket->topic }}</p>
-
-    <p><strong>Description :</strong> {{ $ticket->description }}</p>
-
-    <p><strong>Date :</strong> {{ $ticket->created_at->diffForHumans() }}</p>
-
-    <a href="/tickets">Retour à la liste</a>
-@endsection@extends('layouts.app')
-
 @section('title', $ticket->name)
 
 @section('content')
@@ -24,6 +9,10 @@
     <p>{{ $ticket->description ?? 'No description' }}</p>
 
     <p>Asked {{ $ticket->created_at->diffForHumans() }}</p>
-
+<form method="POST" action="{{ route('tickets.destroy', $ticket) }}" onsubmit="return confirm('Remove this ticket?')">
+    @csrf
+    @method('DELETE')
+    <button type="submit">Remove</button>
+</form>
     <p><a href="{{ route('tickets.index') }}">Back to the queue</a></p>
 @endsection
