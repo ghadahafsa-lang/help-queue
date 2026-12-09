@@ -22,4 +22,13 @@ Dans le deuxième essai, le nom saisi reste affiché dans le champ « Your name 
  EX 6:
   _token : généré par @csrf. Il protège le formulaire contre les attaques CSRF.
  _method : généré par @method('DELETE'). Il permet à Laravel de reconnaître la requête comme une requête DELETE, même si le formulaire HTML utilise POST.
- 
+ EX 7:
+ GET|HEAD   tickets ... tickets.index › TicketController@index
+  POST       tickets ... tickets.store › TicketController@store
+  GET|HEAD   tickets/create tickets.create › TicketController@…
+  GET|HEAD   tickets/{ticket} tickets.show › TicketController@…
+  DELETE     tickets/{ticket} tickets.destroy › TicketControll…
+Q8 : Avant, les routes étaient déclarées individuellement. Après l’utilisation de `Route::resource()`, les cinq routes sont générées automatiquement : `index`, `create`, `store`, `show` et `destroy`.
+Les noms des routes et les actions associées au contrôleur restent identiques. La déclaration est plus courte et le code plus organisé.
+
+`Route::resource()` fonctionne sans modifier `TicketController`, car il associe automatiquement chaque route à la méthode correspondante du contrôleur.
