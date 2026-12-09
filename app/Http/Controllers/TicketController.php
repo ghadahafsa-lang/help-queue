@@ -5,10 +5,20 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 class TicketController extends Controller
 {
-public function index()
+
+public function index(Request $request)
 {
-$tickets = Ticket::orderBy('created_at')->get();
-return view('tickets.index', ['tickets' => $tickets]);
+    $topic = $request->query('topic');
+
+    $query = Ticket::orderBy('created_at');
+
+    if ($topic) {
+        $query->where('topic', $topic);
+    }
+
+    $tickets = $query->get();
+
+    return view('tickets.index', ['tickets' => $tickets]);
 }
 public function show(Ticket $ticket)
 {
