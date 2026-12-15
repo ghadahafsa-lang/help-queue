@@ -10,3 +10,5 @@ EX4:
 Les badges affichent un objet JSON contenant les informations du sujet (id, name, created_at, updated_at), car la relation topic est affichée directement au lieu d'afficher uniquement son nom.
 EX5:
 Le message affiché est « The selected topic id is invalid. ». La règle `exists:topics,id` vérifie que le topic_id existe dans la table topics.
+EX6:
+Le sujet sélectionné contient 2 tickets.

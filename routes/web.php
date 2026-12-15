@@ -1,6 +1,8 @@
 <?php
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TopicController;
+Route::get('/topics/{topic}', [TopicController::class, 'show'])->name('topics.show');
 Route::get('/', function () {
 return view('welcome');
 });
