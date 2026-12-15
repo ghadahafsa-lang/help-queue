@@ -6,3 +6,5 @@ Le scope produit la requête SQL suivante :
 Cette requête sélectionne les tickets dont le statut est `waiting` et les trie par `id` dans l'ordre croissant (`asc`). Le `?` représente une valeur liée (`waiting`).
 EX3:
 Il y a 3 personnes devant moi dans la file d'attente. J'ai vérifié ce nombre en comptant les tickets dans la section Waiting.
+EX4:
+Les badges affichent un objet JSON contenant les informations du sujet (id, name, created_at, updated_at), car la relation topic est affichée directement au lieu d'afficher uniquement son nom.
