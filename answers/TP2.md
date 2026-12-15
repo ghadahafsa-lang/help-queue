@@ -32,3 +32,7 @@ Q8 : Avant, les routes étaient déclarées individuellement. Après l’utilisa
 Les noms des routes et les actions associées au contrôleur restent identiques. La déclaration est plus courte et le code plus organisé.
 
 `Route::resource()` fonctionne sans modifier `TicketController`, car il associe automatiquement chaque route à la méthode correspondante du contrôleur.
+ Questions de fin de TP
+Q1: La route `/tickets/{ticket}` était placée avant `/tickets/create`. Laravel interprétait donc `create` comme la valeur du paramètre `{ticket}`. Comme aucun ticket avec cet identifiant n'existait, Laravel renvoyait une erreur 404. Il fallait placer la route `/tickets/create` avant la route `/tickets/{ticket}`.
+Q2: `@csrf` protège contre les attaques CSRF (Cross-Site Request Forgery), qui consistent à envoyer une requête non autorisée au nom d'un utilisateur. Sans ce jeton, Laravel renvoie une erreur "419 Page Expired".
+Q3:La validation côté serveur est nécessaire car les données du formulaire peuvent être modifiées par l'utilisateur à l'aide des outils du navigateur ou d'une requête personnalisée. Le serveur doit donc vérifier que les données reçues sont valides et respectent les règles définies.
