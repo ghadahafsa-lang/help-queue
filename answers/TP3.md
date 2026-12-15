@@ -5,3 +5,4 @@ Le scope produit la requête SQL suivante :
 = "select * from \"tickets\" where \"status\" = ? order by \"id\" asc"
 Cette requête sélectionne les tickets dont le statut est `waiting` et les trie par `id` dans l'ordre croissant (`asc`). Le `?` représente une valeur liée (`waiting`).
 EX3:
+Il y a 3 personnes devant moi dans la file d'attente. J'ai vérifié ce nombre en comptant les tickets dans la section Waiting.

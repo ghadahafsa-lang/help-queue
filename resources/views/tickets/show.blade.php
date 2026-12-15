@@ -5,6 +5,9 @@
     <p><span class="topic">{{ $ticket->topic }}</span> - {{ $ticket->status }}</p>
     <p>{{ $ticket->description ?? 'No description' }}</p>
     <p>Asked {{ $ticket->created_at->diffForHumans() }}</p>
+    @if ($ticket->status === 'waiting')
+    <p><strong>{{ $ahead }}</strong> {{ $ahead === 1 ? 'person' : 'people' }} ahead of you.</p>
+@endif
 <form method="POST" action="{{ route('tickets.destroy', $ticket) }}" onsubmit="return confirm('Remove this ticket?')">
     @csrf
     @method('DELETE')
