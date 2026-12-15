@@ -2,6 +2,7 @@
 namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 class Ticket extends Model
 {
 use HasFactory;
@@ -12,4 +13,13 @@ protected $fillable = [
 'topic',
 'description',
 ];
+public function scopeWaiting(Builder $query): void
+{
+    $query->where('status', 'waiting')->orderBy('id');
+}
+
+public function scopeHelping(Builder $query): void
+{
+    $query->where('status', 'helping');
+}
 }
