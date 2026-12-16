@@ -2,9 +2,10 @@
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TopicController;
+use App\Models\Ticket;
 Route::get('/topics/{topic}', [TopicController::class, 'show'])->name('topics.show');
 Route::get('/', function () {
-return view('welcome');
+    return redirect()->route('tickets.index');
 });
 Route::get('/hello', function () {
 return 'Hello from Laravel!';
@@ -14,3 +15,6 @@ return view('hello', ['name' => $name]);
 });
 Route::resource('tickets', TicketController::class)
     ->only(['index', 'create', 'store', 'show', 'update', 'destroy']);
+Route::get('/queue.json', function () {
+    return Ticket::with('topic')->waiting()->get();
+});

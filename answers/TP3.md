@@ -12,3 +12,5 @@ EX5:
 Le message affiché est « The selected topic id is invalid. ». La règle `exists:topics,id` vérifie que le topic_id existe dans la table topics.
 EX6:
 Le sujet sélectionné contient 2 tickets.
+EX7:
+La liste contient 8 éléments. L'objet topic contient les champs id, name, created_at et updated_at. Une application mobile peut utiliser ces données.
