@@ -25,12 +25,13 @@ public function create()
 return view('tickets.create', ['topics' => Topic::orderBy('name')->get()]);}
 public function store(Request $request)
 {
-    $validated = $request->validate([
-        'name' => ['required', 'string', 'max:50'],
-        'topic_id' => ['required', 'exists:topics,id'],
-        'description' => ['nullable', 'string', 'max:500'],
-    ]);
-
+   $validated = $request->validate([
+    'name' => ['required', 'string', 'max:255'],
+    'description' => ['required', 'string'],
+    'topic_id' => ['required', 'exists:topics,id'],
+], [], [
+    'topic_id' => 'topic',
+]);
     Ticket::create($validated);
 
     return redirect()->route('tickets.index')->with('message', 'You are in the queue!');

@@ -14,3 +14,9 @@ EX6:
 Le sujet sélectionné contient 2 tickets.
 EX7:
 La liste contient 8 éléments. L'objet topic contient les champs id, name, created_at et updated_at. Une application mobile peut utiliser ces données.
+EX8:
+Non testée : aucun camarade disponible pour effectuer l'échange et le test du projet.
+Question de fin de TP:
+ 1:Ticket::waiting() récupère les tickets dont le statut est waiting, triés par identifiant. Un scope permet de réutiliser cette requête sans répéter le même where dans plusieurs endroits.
+ 2:La table tickets contient la colonne topic_id, car chaque ticket appartient à un seul sujet, tandis qu'un sujet peut avoir plusieurs tickets.
+ 3:Une application mobile ou un autre programme informatique peut utiliser les données JSON pour récupérer la liste des tickets en attente.
